@@ -482,8 +482,8 @@ async function sendOccurrenceEmail(occurrence, protocol, registeredAt) {
       ? new Date(registeredAt).toLocaleString("pt-BR")
       : new Date().toLocaleString("pt-BR");
     const name = occurrence.nome || "Operador local";
-    const email = occurrence.email || "";
-    const department = occurrence.departamento || "";
+    const email = occurrence.email || "floodview.ocorrencias@gmail.com";
+    const department = occurrence.departamento || "Sistema FloodView";
     const type = occurrence.tipo || "alerta";
     const description = occurrence.descricao || "";
     const message = [
@@ -554,6 +554,8 @@ async function triggerDefenseAlert() {
   try {
     const occurrence = {
       nome: "Operador local",
+      email: "floodview.ocorrencias@gmail.com",
+      departamento: "Sistema FloodView",
       tipo: "alerta",
       descricao: `${sensor.nome}: ${LABELS[sensor.status]}. Distância ${readingFor(sensor).distanciaCm} cm.`,
     };
